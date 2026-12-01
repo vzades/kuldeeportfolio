@@ -23,6 +23,10 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
 
+    - name: Configure GitHub Pages
+      id: pages
+      uses: actions/configure-pages@v5
+
     - name: Setup .NET SDK
       uses: actions/setup-dotnet@v4
       with:
@@ -65,8 +69,12 @@ jobs:
 
     - name: Publish artifact
       shell: bash
+      env:
+        PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       run: |
         dotnet publish src/BlazorApp -c Release -o published
+        test -s published/wwwroot/BlazorApp.styles.css
+        sed -i "s|<base href=\"/\" />|<base href=\"${PAGES_BASE_PATH%/}/\" />|" published/wwwroot/index.html
         article_path=published/wwwroot/articles/bansuri-and-maihar-gharana
         mkdir -p "$article_path"
         cp published/wwwroot/index.html "$article_path/index.html"
