@@ -12,6 +12,7 @@
             <span class="hamburger" aria-hidden="true"></span>
         </button>
         <ul class="nav-menu @(menuOpen ? "active" : "")" id="navMenu">
+            <li><a href="#articles" class="nav-link" @onclick="CloseMenu">Articles</a></li>
             <li><a href="#about" class="nav-link" @onclick="CloseMenu">About</a></li>
             <li><a href="#testimonials" class="nav-link" @onclick="CloseMenu">Testimonials</a></li>
             <li><a href="#courses" class="nav-link" @onclick="CloseMenu">Courses</a></li>
@@ -51,6 +52,16 @@
 
             <a class="cta cta-primary" href="https://calendar.app.google/iew7hQRcnT1rQyse7" target="_blank" rel="noopener noreferrer"> Book to Try</a>
         </div>
+    </div>
+</section>
+
+<section id="articles" class="articles-section" aria-labelledby="articles-heading">
+    <div class="container">
+        <h2 id="articles-heading">Articles</h2>
+        <article class="article-summary">
+            <h3><a href="articles/bansuri-and-maihar-gharana">Bansuri and Maihar Gharana</a></h3>
+            <p>Explore the connection between the bansuri and the Maihar gharana of Hindustani classical music.</p>
+        </article>
     </div>
 </section>
 
@@ -1010,6 +1021,28 @@
 }
 
 <style>
+    .articles-section {
+        padding: clamp(2rem, 5vw, 4rem) 0;
+        scroll-margin-top: 6rem;
+        background: var(--bg);
+    }
+
+    .article-summary {
+        max-width: 44rem;
+        padding: 1.25rem clamp(1rem, 4vw, 2rem);
+        border: 1px solid var(--accent-pastel-green);
+        border-radius: 1rem;
+    }
+
+    .article-summary a {
+        color: inherit;
+        text-underline-offset: 0.2em;
+    }
+
+    .article-summary p {
+        margin-bottom: 0;
+    }
+
     :root {
         --bg: #fffdef;
         --card: #F0E8D8;

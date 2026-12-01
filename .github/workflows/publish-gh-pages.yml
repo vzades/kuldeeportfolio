@@ -67,6 +67,9 @@ jobs:
       shell: bash
       run: |
         dotnet publish src/BlazorApp -c Release -o published
+        article_path=published/wwwroot/articles/bansuri-and-maihar-gharana
+        mkdir -p "$article_path"
+        cp published/wwwroot/index.html "$article_path/index.html"
 
     - name: Upload artifact for web
       uses: actions/upload-pages-artifact@v4
